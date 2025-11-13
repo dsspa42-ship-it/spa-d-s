@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spa D's - Bienestar y Relajación</title>
+    <style>
+        :root {
+            --primary-color: #8B5FBF;
+            --secondary-color: #C9A0DC;
+            --accent-color: #6A0DAD;
+            --light-color: #F5F0FF;
+            --dark-color: #4B0082;
+            --text-color: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(139, 95, 191, 0.8), rgba(106, 13, 173, 0.8)), url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 150px 0 100px;
+            margin-top: 80px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .motto {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin: 20px 0;
+            color: var(--secondary-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            background-color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .service-content p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+        
+        .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-img {
+            height: 200px;
+            overflow: hidden;
+            background-color: #f8f8f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .product-img img {
+            max-width: 100%;
+            max-height: 160px;
+            object-fit: contain;
+        }
+        
+        .product-content {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .product-content h3 {
+            color: var(--dark-color);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .product-content p {
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin: 10px 0;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .contact-details p {
+            margin-bottom: 5px;
+        }
+        
+        .hours {
+            margin-top: 30px;
+        }
+        
+        .hours p {
+            margin-bottom: 5px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Spa <span>D's</span></div>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Bienestar y Relajación</h1>
+            <p class="motto">"Un lugar donde encuentras todo lo que necesitas"</p>
+            <p>Descubre nuestros tratamientos exclusivos diseñados para renovar tu cuerpo y mente. En Spa D's, tu bienestar es nuestra prioridad.</p>
+            <a href="#servicios" class="btn">Ver Servicios</a>
+            <a href="#contacto" class="btn">Agendar Cita</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="nosotros">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sobre Nosotros</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Tu oasis de tranquilidad</h3>
+                    <p>En Spa D's nos dedicamos a ofrecer experiencias de bienestar que renuevan el cuerpo, la mente y el espíritu. Nuestro equipo de profesionales altamente capacitados utiliza técnicas modernas y productos de la más alta calidad para garantizar resultados excepcionales.</p>
+                    <p>Desde 2010, hemos sido el destino preferido para quienes buscan escapar del estrés diario y consentirse con tratamientos de lujo en un ambiente sereno y acogedor.</p>
+                    <a href="#contacto" class="btn">Conoce Más</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Interior del Spa D's">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="servicios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios</h2>
+            </div>
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Masaje relajante">
+                    </div>
+                    <div class="service-content">
+                        <h3>Masaje Relajante con Exfoliante</h3>
+                        <p>Un masaje terapéutico que combina técnicas de relajación con exfoliación natural para eliminar células muertas y revitalizar la piel.</p>
+                        <div class="price">$120.000 COP</div>
+                        <a href="#contacto" class="btn">Agendar Cita</a>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Tratamiento facial">
+                    </div>
+                    <div class="service-content">
+                        <h3>Tratamiento Facial Premium</h3>
+                        <p>Limpieza profunda, exfoliación y hidratación con productos especializados para todo tipo de piel.</p>
+                        <div class="price">$95.000 COP</div>
+                        <a href="#contacto" class="btn">Agendar Cita</a>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Spa day completo">
+                    </div>
+                    <div class="service-content">
+                        <h3>Spa Day Completo</h3>
+                        <p>Una experiencia completa que incluye masaje, facial, exfoliación corporal y acceso a nuestras instalaciones de relajación.</p>
+                        <div class="price">$250.000 COP</div>
+                        <a href="#contacto" class="btn">Agendar Cita</a>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1596704013025-95c0bce4ad0a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Masaje con piedras calientes">
+                    </div>
+                    <div class="service-content">
+                        <h3>Masaje con Piedras Calientes</h3>
+                        <p>Técnica relajante que utiliza piedras volcánicas calientes para aliviar tensiones musculares y mejorar la circulación.</p>
+                        <div class="price">$140.000 COP</div>
+                        <a href="#contacto" class="btn">Agendar Cita</a>
+                    </div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Tratamiento corporal">
+                    </div>
+                    <div class="service-content">
+                        <h3>Tratamiento Corporal Desintoxicante</h3>
+                        <p>Exfoliación, envoltura con algas marinas y masaje drenante para eliminar toxinas y revitalizar la piel.</p>
+                        <div class="price">$180.000 COP</div>
+                        <a href="#contacto" class="btn">Agendar Cita</a>
+                    </div>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1576097449790-4d4c54715a7a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Masaje reductivo">
+                    </div>
+                    <div class="service-content">
+                        <h3>Masaje Reductivo y Moldeador</h3>
+                        <p>Técnicas especializadas para ayudar a reducir medidas y mejorar la apariencia de la piel.</p>
+                        <div class="price">$160.000 COP</div>
+                        <a href="#contacto" class="btn">Agendar Cita</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="productos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Productos para el Cuidado de la Piel</h2>
+            </div>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <div style="background-color: #f0f0f0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 20px;">
+                            <div style="text-align: center; color: #333;">
+                                <h3 style="margin-bottom: 10px;">GARNIER SKINACTIVE</h3>
+                                <p style="font-size: 14px;">HIDRA BOMB Mascarilla en Tela</p>
+                                <p style="font-size: 12px; margin-top: 10px;">HIDRATANTE REVITALIZANTE</p>
+                                <p style="font-size: 12px;">[ ÁCIDO HIALURÓNICO ] + GRANADA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Mascarilla HidraBomb</h3>
+                        <p>Mascarilla en tela con ácido hialurónico y granada. Rehidrata intensamente, reduce arrugas y potencia la luminosidad.</p>
+                        <div class="product-price">$45.000 COP</div>
+                        <a href="#contacto" class="btn">Comprar</a>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <div style="background-color: #e8f4f8; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 20px;">
+                            <div style="text-align: center; color: #333;">
+                                <h3 style="margin-bottom: 10px;">CREMA COLÁGENO</h3>
+                                <p style="font-size: 14px;">Aceite de oliva y ácido hialurónico</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Crema de Colágeno</h3>
+                        <p>Crema rejuvenecedora con colágeno, aceite de oliva y ácido hialurónico para una piel firme e hidratada.</p>
+                        <div class="product-price">$65.000 COP</div>
+                        <a href="#contacto" class="btn">Comprar</a>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <div style="background-color: #f5f5dc; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 20px;">
+                            <div style="text-align: center; color: #333;">
+                                <h3 style="margin-bottom: 10px;">ORGANIC SKINCARE</h3>
+                                <p style="font-size: 14px;">FACE OIL</p>
+                                <p style="font-size: 12px; margin-top: 10px;">ACEITE DE ARGÁN Y ESCUÁLANO</p>
+                                <p style="font-size: 12px;">PARA TODOS LOS TIPOS DE PIEL</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Aceite Facial Orgánico</h3>
+                        <p>Aceite facial con argán y escuálano para todo tipo de piel. Nutre, hidrata y revitaliza la piel de forma natural.</p>
+                        <div class="product-price">$85.000 COP</div>
+                        <a href="#contacto" class="btn">Comprar</a>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Crema hidratante">
+                    </div>
+                    <div class="product-content">
+                        <h3>Crema Hidratante Intensa</h3>
+                        <p>Hidratación profunda para pieles secas y sensibles con ingredientes naturales.</p>
+                        <div class="product-price">$55.000 COP</div>
+                        <a href="#contacto" class="btn">Comprar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contacto">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contáctanos</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <p>Teléfono</p>
+                            <p><strong>301 465 5268</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-details">
+                            <p>Email</p>
+                            <p><strong>dsspa42@gmail.com</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="hours">
+                        <h3>Horario de Atención</h3>
+                        <p>Lunes a Sábado</p>
+                        <p><strong>8:00 AM - 6:00 PM</strong></p>
+                    </div>
+                    
+                    <div class="hours">
+                        <h3>Dirección</h3>
+                        <p>Calle del Bienestar #123</p>
+                        <p>Bogotá, Colombia</p>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Agenda tu Cita</h3>
+                    <form id="appointment-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Nombre completo" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Correo electrónico" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Teléfono" required>
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="" disabled selected>Selecciona un servicio</option>
+                                <option value="masaje">Masaje Relajante con Exfoliante</option>
+                                <option value="facial">Tratamiento Facial Premium</option>
+                                <option value="spa-day">Spa Day Completo</option>
+                                <option value="piedras">Masaje con Piedras Calientes</option>
+                                <option value="corporal">Tratamiento Corporal Desintoxicante</option>
+                                <option value="reductivo">Masaje Reductivo y Moldeador</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Mensaje adicional (opcional)"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Solicitud</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">Spa <span>D's</span></div>
+                <p class="motto">"Un lugar donde encuentras todo lo que necesitas"</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">📷</a>
+                    <a href="#">🐦</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2023 Spa D's. Todos los derechos reservados.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handling
+        document.getElementById('appointment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por tu solicitud! Te contactaremos pronto para confirmar tu cita.');
+            this.reset();
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Set minimum date for appointment to today
+        const today = new Date().toISOString().split('T')[0];
+        document.querySelector('input[type="date"]').setAttribute('min', today);
+    </script>
+</body>
+</html>
